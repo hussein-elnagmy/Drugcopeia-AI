@@ -2415,3 +2415,7 @@ html[data-theme] body .app-drawer .drawer-kicker{margin-top:10px;font-size:.75re
 /* r192: AI tab icon sized like the other tab icons, no circle badge behind it */
 .bottom-nav-ai .nav-ai-badge,html[data-theme] .bottom-nav-item .nav-ai-badge,html[data-theme] .nav-ai-badge,html[data-theme="dark"] .bottom-nav-ai .nav-ai-badge,.bottom-nav-ai.is-active .nav-ai-badge{width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .bottom-nav-ai .nav-ai-badge .nav-icon,html[data-theme] .bottom-nav-item.bottom-nav-ai .nav-ai-badge .nav-icon{width:29px;height:29px;margin:0}
+
+.feat-share{margin-top:10px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit;cursor:pointer}
+.feat-share:focus-visible{outline:2px solid #1b5fc2;outline-offset:2px}
+.feat-share-state{margin-inline-start:10px;font-size:13px;color:var(--muted,#555)}

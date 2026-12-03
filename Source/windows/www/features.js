@@ -128,6 +128,7 @@
           '<span class="feat-row-price">' + (price !== null ? esc(egp(price)) : esc(L('No price', 'لا يوجد سعر'))) + '</span>' + saving + '</button></li>';
       }).join('') + '</ul>';
       if (rows.length > limit) h += '<button type="button" class="feat-showall" data-showall>' + esc(L('Show all ', 'عرض الكل ') + rows.length) + '</button>';
+      h += '<button type="button" class="feat-share" data-share-subs>' + esc(L('Share out-of-stock list', 'مشاركة قائمة البدائل')) + '</button><span class="feat-share-state" role="status" aria-live="polite"></span>';
       h += '<p class="feat-note">' + esc(note) + '</p>';
     }
     if (c.status !== 'ok') h += '<p class="feat-note">' + esc(note) + '</p>';
@@ -152,6 +153,16 @@
     if (row && currentDrug) {
       var c = SS.compare(currentDrug, index()); var r = c.rows[Number(row.getAttribute('data-idx'))];
       if (r && App().openDrug) App().openDrug(r.drug);
+      return;
+    }
+    var sh = e.target.closest && e.target.closest('[data-share-subs]');
+    if (sh && currentDrug) {
+      var txt = SS.shareText(currentDrug, SS.compare(currentDrug, index()), isAr() ? 'ar' : 'en', 10);
+      var state = sh.parentNode.querySelector('.feat-share-state');
+      var done = function (m) { if (state) state.textContent = m; };
+      if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { done(L('Copied', 'تم النسخ')); }, function () { done(L('Could not copy', 'تعذر النسخ')); }); }
+      else done(L('Sharing is not available here', 'المشاركة غير متاحة هنا'));
       return;
     }
     if (e.target.closest && e.target.closest('[data-showall]')) {

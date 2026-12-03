@@ -29,3 +29,15 @@ T('same pack direct',()=>{const c=S.compare(mini[0],b);const r=c.rows.find(r=>r.
 T('diff pack per unit',()=>{const c=S.compare(mini[0],b);const r=c.rows.find(r=>r.drug===mini[4]);assert(r&&r.basis==='unit'&&Math.abs(r.comparable-0.9)<1e-9)});
 T('route unknown excluded',()=>{assert(!b.specs.get(mini[9]).ok)});
 T('combo needs same strengths',()=>{const c=S.compare(mini[6],b);assert(!c.rows.some(r=>r.drug===mini[7]))});
+
+/* out-of-stock share list: missing coverage must never read as "no alternative needed" */
+{
+  const assert = require('assert');
+  const none = S.shareText({ commercial_name_en: 'ZZZ 10MG TAB' }, { status: 'none', rows: [] }, 'en');
+  assert(/not a statement that no alternative exists/.test(none), 'none state wording');
+  const bad = S.shareText({ commercial_name_en: 'ZZZ' }, { status: 'unparsed', reason: 'strength', rows: [] }, 'ar');
+  assert(/لم يتم إعداد قائمة/.test(bad), 'unparsed state wording (ar)');
+  const ok = S.shareText({ commercial_name_en: 'A 10MG TAB' }, { status: 'ok', rows: [{ drug: { commercial_name_en: 'B 10MG TAB', manufacturer: 'Co' }, spec: { price: 12.5 } }, { drug: { commercial_name_en: 'C' }, spec: { price: null, notMarketed: true } }] }, 'en');
+  assert(/1\. B 10MG TAB - Co - 12.5 EGP/.test(ok) && /no price/.test(ok) && /listed not available/.test(ok) && /Price comparison only/.test(ok), 'ok list');
+  console.log('share-list checks passed');
+}

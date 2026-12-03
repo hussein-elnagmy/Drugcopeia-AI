@@ -377,6 +377,13 @@
       return Promise.resolve({ label: 'OFF_TOPIC', confidence: 1, via: 'rules', needsClarification: false, signals });
     }
 
+    /* A sports, money or code word with no health word, symptom or condition is off-topic even
+       when the only "health" signal is a brand that happens to share the word ("الدوري" is both
+       the league and a herbal sachet). A real health question carries a health word. */
+    if (signals.offHits >= 1 && !signals.healthHits && !signals.symptomHits && !signals.conditions) {
+      return Promise.resolve({ label: 'OFF_TOPIC', confidence: Math.max(signals.offScore, thresholds.accept), via: 'rules', needsClarification: false, signals });
+    }
+
     if (signals.healthScore >= thresholds.accept && signals.healthScore >= signals.offScore) {
       return Promise.resolve({ label: 'HEALTH', confidence: signals.healthScore, via: 'rules', needsClarification: false, signals });
     }
@@ -625,6 +632,10 @@
     const terms = (((cfg.general || {}).blockedIntents) || {}).terms || [];
     const haystack = T().normalize(text);
     return terms.some(term => {
+      /* "re:" terms catch phrasings with a number in them ("take 4 g a day"). */
+      if (typeof term === 'string' && term.startsWith('re:')) {
+        try { return new RegExp(term.slice(3), 'iu').test(haystack); } catch (_) { return false; }
+      }
       const value = T().normalize(term);
       return value && (value.length <= 3 ? hits(haystack, term) : haystack.includes(value));
     });

@@ -197,7 +197,34 @@
     return { status: rows.length ? 'ok' : 'none', spec: spec, rows: rows, self: self, selfUnit: selfUnit };
   }
 
-  var api = { parse: parse, specKey: specKey, buildIndex: buildIndex, compare: compare, cleanName: cleanName };
+  /* Plain-text list for a pharmacy handover when a product is out of stock. Built only from a
+     comparison result. "no match" and "cannot compare" are stated as such: an empty or failed
+     comparison never reads as "no alternative needed" or "interchangeable". */
+  function shareText(drug, c, lang, limit) {
+    var ar = lang === 'ar', max = limit || 10;
+    function T(en, a) { return ar ? a : en; }
+    var name = (drug && (drug.commercial_name_en || drug.commercial_name_ar)) || '';
+    var lines = [T('Out of stock: ', 'غير متوفر: ') + name];
+    if (!c || c.status === 'unparsed') {
+      lines.push(T('Cannot compare this product automatically. No list was made. Check with the pharmacist.', 'لا يمكن مقارنة هذا المنتج تلقائيا. لم يتم إعداد قائمة. راجع الصيدلي.'));
+    } else if (c.status === 'none' || !c.rows || !c.rows.length) {
+      lines.push(T('No product with the same ingredient, strength and form was found in the database. This is not a statement that no alternative exists.', 'لم يتم العثور على منتج بنفس المادة والتركيز والشكل في قاعدة البيانات. هذا لا يعني أنه لا يوجد بديل.'));
+    } else {
+      lines.push(T('Same ingredient, strength and form (from the app database):', 'نفس المادة والتركيز والشكل (من قاعدة بيانات التطبيق):'));
+      c.rows.slice(0, max).forEach(function (r, i) {
+        var d = r.drug, price = r.spec && r.spec.price;
+        lines.push((i + 1) + '. ' + (d.commercial_name_en || d.commercial_name_ar || '') +
+          (d.manufacturer ? ' - ' + d.manufacturer : '') +
+          (r.spec && r.spec.packKey ? ' - ' + T('pack ', 'عبوة ') + (r.spec.packKey.indexOf('RAW:') === 0 ? r.spec.packKey.slice(4) : [r.spec.count ? r.spec.count + 'x' : '', r.spec.volumeKey || ''].join(' ').trim()) : '') +
+          ' - ' + (price !== null && price !== undefined ? price + T(' EGP', ' ج.م') : T('no price', 'لا يوجد سعر')) +
+          (r.spec && r.spec.notMarketed ? ' (' + T('listed not available', 'مدرج غير متاح') + ')' : ''));
+      });
+    }
+    lines.push(T('Price comparison only, not a treatment recommendation. A pharmacist or doctor confirms any change.', 'مقارنة أسعار فقط، وليست توصية علاجية. الصيدلي أو الطبيب يؤكد أي تغيير.'));
+    return lines.join('\n');
+  }
+
+  var api = { shareText: shareText, parse: parse, specKey: specKey, buildIndex: buildIndex, compare: compare, cleanName: cleanName };
   root.DawayaSameSpec = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
