@@ -261,6 +261,11 @@
       interactionSourceNote:'Sources: FDA labeling on DailyMed and the FDA enzyme interaction table. The list is selective.',
       
       interactionDisclaimer:'Absence of a pair here does not mean the combination is safe. Ask a pharmacist or prescriber before any treatment decision.',
+      interactionThirdLabel:'Third medicine or active ingredient (optional)',
+      interactionMoreLabel:'Another medicine or active ingredient (optional)',
+      interactionSummaryKicker:'Summary',
+      interactionSummaryBody:'{total} pairs checked: {found} with a listed interaction, {nodata} not in this guide.',
+      interactionSummaryNote:'Not in this guide is not the same as no interaction. Absence of data never means safe. Each pair is listed below.',
       interactionChooseTwo:'Choose two different active ingredients.',
       interactionSame:'Choose two different active ingredients to compare.',
       interactionNoPairTitle:'Not found in this guide',
@@ -397,6 +402,11 @@
       interactionSourceNote:'المصادر: نشرات FDA على DailyMed وجدول تداخلات الإنزيمات من FDA. الدليل انتقائي.',
       
       interactionDisclaimer:'غياب زوج من الدليل لا يعني أن الجمع آمن. استشر الصيدلي أو الطبيب قبل أي قرار علاجي.',
+      interactionThirdLabel:'الدواء أو المادة الفعالة الثالثة (اختياري)',
+      interactionMoreLabel:'دواء أو مادة فعالة أخرى (اختياري)',
+      interactionSummaryKicker:'ملخص',
+      interactionSummaryBody:'تم فحص {total} أزواج: {found} بها تفاعل مدرج، و{nodata} غير موجودة في الدليل.',
+      interactionSummaryNote:'غير موجود في الدليل لا يعني عدم وجود تفاعل. غياب البيانات لا يعني الأمان. كل زوج مذكور أدناه.',
       interactionChooseTwo:'اختر مادتين فعالتين مختلفتين.',
       interactionSame:'لا يمكن مقارنة المادة نفسها بنفسها؛ اختر مادتين مختلفتين.',
       interactionNoPairTitle:'غير موجود في هذا الدليل',
@@ -3790,7 +3800,7 @@ const CONDITION_SUBGROUPS={
     renderHint();
     return picker;
   }
-  let dosePicker=null,interactionPickerA=null,interactionPickerB=null;
+  let dosePicker=null,interactionPickerA=null,interactionPickerB=null,interactionPickerC=null,interactionPickerExtra=[];
   function renderDoseSources(){
     renderClinicalSourceLinks($('#doseSources'),doseMedicines.flatMap(medicine=>medicine.sources||[]));
   }
@@ -4081,8 +4091,9 @@ const CONDITION_SUBGROUPS={
   function checkInteraction(silent=false){
     const box=$('#interactionResult');
     if(!box||!interactionPickerA||!interactionPickerB)return;
-    [interactionPickerA.input,interactionPickerB.input].forEach(input=>input?.removeAttribute('aria-invalid'));
+    [interactionPickerA.input,interactionPickerB.input,interactionPickerC?.input,...interactionPickerExtra.map(p=>p.input)].forEach(input=>input?.removeAttribute('aria-invalid'));
     const a=interactionSideFromPicker(interactionPickerA),b=interactionSideFromPicker(interactionPickerB);
+    const c=interactionPickerC?interactionSideFromPicker(interactionPickerC):null;
     if(!a||!b){
       const missing=!a?interactionPickerA:interactionPickerB,typed=Boolean(missing.value().trim());
       setInteractionStatus(typed?t('clinicalPickerChooseOne'):t('interactionChooseTwo'),'error');
@@ -4090,28 +4101,51 @@ const CONDITION_SUBGROUPS={
       if(typed){missing.input.setAttribute('aria-invalid','true');missing.focus();missing.open()}
       return;
     }
-    const setA=new Set(a.agentIds),setB=new Set(b.agentIds);
-    if(setA.size&&setA.size===setB.size&&[...setA].every(id=>setB.has(id))){
+    const sides=c?[a,b,c]:[a,b];
+    for(const p of interactionPickerExtra){
+      const typed=Boolean(p.value().trim()),side=interactionSideFromPicker(p);
+      if(typed&&!side){setInteractionStatus(t('clinicalPickerChooseOne'),'error');clearInteractionResult();p.input.setAttribute('aria-invalid','true');p.focus();p.open();return}
+      if(side)sides.push(side);
+    }
+    const sameSet=(x,y)=>{const sx=new Set(x.agentIds),sy=new Set(y.agentIds);return sx.size&&sx.size===sy.size&&[...sx].every(id=>sy.has(id))};
+    const hasDup=sides.some((x,i)=>sides.some((y,j)=>j>i&&sameSet(x,y)));
+    if(hasDup){
       setInteractionStatus(t('interactionSame'),'error');
       clearInteractionResult();
       return;
     }
-    const pairs=[],skipped=[];
-    for(const entry of flagInteractionPairs(a,b)){
-      const key=[entry.aId,entry.bId].sort().join('|');
-      if(clinicalAbsorptionPairs.has(key)){
-        const blocked=[a,b].filter(side=>side.drug&&side.route!=='oral');
-        if(blocked.length){skipped.push({...entry,blocked});continue}
+    const pairs=[],skipped=[],noDataPairs=[];
+    /* r204: check every unordered pair when a third medicine is given.
+       The pair table itself needs no change: flagInteractionPairs already
+       dedupes by sorted key and sorts by severity. */
+    for(let i=0;i<sides.length;i++)for(let j=i+1;j<sides.length;j++){
+      const sideA=sides[i],sideB=sides[j];
+      let found=false;
+      for(const entry of flagInteractionPairs(sideA,sideB)){
+        found=true;
+        const key=[entry.aId,entry.bId].sort().join('|');
+        if(clinicalAbsorptionPairs.has(key)){
+          const blocked=[sideA,sideB].filter(side=>side.drug&&side.route!=='oral');
+          if(blocked.length){skipped.push({...entry,blocked});continue}
+        }
+        pairs.push(entry);
       }
-      pairs.push(entry);
+      if(!found)noDataPairs.push([sideA,sideB]);
     }
-    const unsupported=interactionUnsupportedMessages([a,b]),cautions=interactionCautionMessages([a,b]),cards=[];
-    const context=interactionContextHtml([a,b]);if(context)cards.push(context);
+    const unsupported=interactionUnsupportedMessages(sides),cautions=interactionCautionMessages(sides),cards=[];
+    const context=interactionContextHtml(sides);if(context)cards.push(context);
     const caution=interactionCautionsHtml(cautions);if(caution)cards.push(caution);
     pairs.forEach((entry,index)=>{const html=interactionPairCardHtml(entry,index);if(html)cards.push(html)});
     const notApplicable=interactionNotApplicableHtml(skipped);if(notApplicable)cards.push(notApplicable);
     if(unsupported.length)cards.push(interactionUnsupportedHtml(a,b,unsupported));
-    if(!pairs.length&&!skipped.length&&!unsupported.length)cards.push(interactionNoPairHtml(a,b));
+    /* r204: a pair with no curated data gets its own card saying so —
+       absence of data is not proof of safety. With 3 medicines this is
+       per-pair; with 2 it is the same single card as before. */
+    if(!unsupported.length)noDataPairs.forEach(pair=>cards.push(interactionNoPairHtml(pair[0],pair[1])));
+    if(sides.length>3){
+      const total=sides.length*(sides.length-1)/2;
+      cards.unshift(`<article class="interaction-answer clinical-card interaction-summary"><span class="clinical-kicker">${esc(t('interactionSummaryKicker'))}</span><h2>${esc(tf('interactionSummaryBody',{total:clinicalNumber(total),found:clinicalNumber(pairs.length),nodata:clinicalNumber(noDataPairs.length),skipped:clinicalNumber(skipped.length?new Set(skipped.map(s=>[s.aId,s.bId].sort().join('|'))).size:0)}))}</h2><p class="interaction-answer-note">${esc(t('interactionSummaryNote'))}</p></article>`);
+    }
     setInteractionStatus('');
     box.innerHTML=cards.join('');
     box.querySelectorAll('[data-interaction-sources]').forEach(container=>{
@@ -4125,6 +4159,8 @@ const CONDITION_SUBGROUPS={
   function resetInteractionChecker(){
     interactionPickerA?.reset({silent:true});
     interactionPickerB?.reset({silent:true});
+    interactionPickerC?.reset({silent:true});
+    interactionPickerExtra.forEach(p=>p.reset({silent:true}));
     setInteractionStatus('');
     clearInteractionResult();
     interactionPickerA?.focus();
@@ -4431,6 +4467,21 @@ const CONDITION_SUBGROUPS={
       input:'#interactionB',toggle:'#interactionBToggle',list:'#interactionBList',hint:'#interactionBExamples',mode:'interactions',
       onSelect:()=>{setInteractionStatus('');clearInteractionResult()},
       onClear:()=>{setInteractionStatus('');clearInteractionResult()}
+    });
+    if(!interactionPickerC)interactionPickerC=createClinicalPicker({
+      picker:$('#interactionC')?.closest('.clinical-picker'),
+      input:'#interactionC',toggle:'#interactionCToggle',list:'#interactionCList',hint:'#interactionCExamples',mode:'interactions',
+      onSelect:()=>{setInteractionStatus('');clearInteractionResult()},
+      onClear:()=>{setInteractionStatus('');clearInteractionResult()}
+    });
+    if(!interactionPickerExtra.length)['D','E','F'].forEach(L=>{
+      if(!$('#interaction'+L))return;
+      interactionPickerExtra.push(createClinicalPicker({
+        picker:$('#interaction'+L)?.closest('.clinical-picker'),
+        input:'#interaction'+L,toggle:'#interaction'+L+'Toggle',list:'#interaction'+L+'List',hint:'#interaction'+L+'Examples',mode:'interactions',
+        onSelect:()=>{setInteractionStatus('');clearInteractionResult()},
+        onClear:()=>{setInteractionStatus('');clearInteractionResult()}
+      }));
     });
     renderInteractionSources();
     renderInteractionExamples();
@@ -4885,7 +4936,7 @@ const CONDITION_SUBGROUPS={
     if(interactionResultActive)checkInteraction(true);else clearInteractionResult();
   }
   $('#interactionSwap')?.addEventListener('click',swapInteractionSides);
-  ['#interactionA','#interactionB'].forEach(selector=>$(selector)?.addEventListener('input',()=>setInteractionStatus('')));
+  ['#interactionA','#interactionB','#interactionC','#interactionD','#interactionE','#interactionF'].forEach(selector=>$(selector)?.addEventListener('input',()=>setInteractionStatus('')));
   $('#interactionSearch')?.addEventListener('input',()=>renderInteractionList(true));
   $('#interactionSeverity')?.addEventListener('change',()=>renderInteractionList(true));
   $('#interactionMore')?.addEventListener('click',()=>{interactionBrowseShown+=8;renderInteractionList()});
