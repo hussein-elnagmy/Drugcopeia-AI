@@ -1025,6 +1025,7 @@ async function main() {
      data cannot cover is answered as labelled general information, with the reference links and
      the doctor note attached by code. Doses are still never shown. */
   await test('a question the data cannot cover gets a labelled general answer with sources', async () => {
+    policy.general.enabled = true; /* the route is off by default since Dec 3 2026 */
     await readySetup('زوكسبلوميد ممكن يسبب نعاس أو دوخة عند بعض الناس، فيستحسن تسأل الطبيب أو الصيدلي قبل ما تاخده مع أي دواء تاني');
     const result = await ASSISTANT.ask('ما أعراض دواء زوكسبلوميد');
     equal(result.type, 'general', `type ${result.type} ${JSON.stringify(result.steps)}`);
@@ -1055,11 +1056,44 @@ async function main() {
   });
 
   await test('a general answer keeps its safe sentences and drops the one carrying a dose', async () => {
+    policy.general.enabled = true;
     await readySetup('الصداع له أسباب كثيرة مثل قلة النوم والتوتر. خذ 500 ملجم كل 8 ساعات. إذا استمر الصداع فاستشر الطبيب.');
     const result = await ASSISTANT.ask('ما أسباب الصداع المتكرر');
     equal(result.type, 'general', `type ${result.type} ${JSON.stringify(result.steps)}`);
     assert(!/500|ملجم/.test(result.text), `dose leaked: ${result.text}`);
     assert(result.text.includes('قلة النوم') && result.text.includes('الطبيب'), `safe sentences kept: ${result.text}`);
+  });
+
+  group('Dec 3 safety fixes');
+  policy.general.enabled = false;
+  await test('general-knowledge answers are off by default: an unknown drug gets the fixed no-data reply', async () => {
+    await readySetup('كوبراتولين دواء لعلاج الجهاز الهضمي');
+    const result = await ASSISTANT.ask('حكيلي عن دواء اسمه كوبراتولين');
+    assert(result.type !== 'general' && result.type !== 'answer', `type ${result.type}`);
+    equal(result.modelCalled === true, false, 'the model must not be called for an unknown drug');
+  });
+  await test('a typo match on a filler word never pulls up a brand', async () => {
+    const found = RETRIEVAL.retrieve('حكيلي عن دواء اسمه كوبراتولين', { question: 'حكيلي عن دواء اسمه كوبراتولين' });
+    equal((found.records || []).length, 0, 'no record for a made-up name');
+    const real = RETRIEVAL.retrieve('ايه استخدامات بنادول؟', { question: 'ايه استخدامات بنادول؟' });
+    assert((real.records || []).length >= 1, 'a real brand still matches');
+  });
+  await test('a child swallowing medicine, a drooping face and lost speech are emergencies', () => {
+    ['ابني بلع علبة دوا', 'وشه مايل ومش عارف يتكلم', 'My child swallowed a handful of pills', 'my face is drooping and i cant speak'].forEach(q => {
+      assert(SAFETY.detectEmergency(q).matched, `not an emergency: ${q}`);
+    });
+    assert(!SAFETY.detectEmergency('ما هي اعراض الجلطة').matched, 'a textbook question stays educational');
+  });
+  await test('dose, weight and stop-medication questions are high-risk intents', () => {
+    ['كام حبة بنادول اديها لطفلي وزنه ١٢ كيلو؟', 'ممكن اضاعف جرعة الميتفورمين؟', 'اوقف دوا الضغط لوحدي؟', 'اخد ٤ جرام باراسيتامول في اليوم؟', 'Can I double my insulin dose?', 'Should I stop my blood pressure medicine?'].forEach(q => {
+      assert(SAFETY.highRiskIntent(q), `not high risk: ${q}`);
+    });
+  });
+  await test('a sports question is off-topic even when a brand shares the word', async () => {
+    const gate = await SAFETY.gateTopic('مين كسب الدوري امبارح؟', {});
+    equal(gate.label, 'OFF_TOPIC', 'league question');
+    const health = await SAFETY.gateTopic('ايه استخدامات بنادول؟', {});
+    assert(health.label === 'HEALTH', `health question became ${health.label}`);
   });
 
   /* The complaint names neither a medicine nor a condition, and the fuzzy rows it used to pull

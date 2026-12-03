@@ -292,6 +292,19 @@
        a same-length spelling variant, or a one-edit typo - everything weaker is a rhyme,
        and a rhyme is a different medicine that must not be presented as the answer. */
     rawMedicines = rawMedicines.filter(hit => hit.exactName);
+    /* A one-edit typo match is only trusted on a long word that is not an everyday question
+       word: "حكيلي" (tell me) is one edit from the brand "كيلي", and "جانبي" (side) one edit
+       from "جابيون". Without this rule an unknown medicine name pulled up an unrelated brand. */
+    const filler = new Set(((settings.fillerWords) || []).map(word => T().normalize(word)));
+    rawMedicines = rawMedicines.filter(hit => {
+      const matched = Array.isArray(hit.matched) ? hit.matched : [];
+      const nearOnly = matched.length > 0 && matched.every(m => String(m).startsWith('near:'));
+      if (!nearOnly) return true;
+      return matched.some(m => {
+        const word = T().normalize(String(m).slice(5));
+        return word.length >= 6 && !filler.has(word);
+      });
+    });
     const nameHits = rawMedicines.filter(hit => hit.exactName);
     if (nameHits.length) {
       const floor = nameHits[0].score * 0.75;
