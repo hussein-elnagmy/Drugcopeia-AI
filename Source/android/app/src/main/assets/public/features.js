@@ -108,11 +108,15 @@
     h += '<p class="feat-muted">' + esc(L('Matched by ingredient name only. Strength, form and the Egyptian product itself are not checked. This is not a statement that products are interchangeable.', 'الربط بالاسم العلمي فقط. لا يتم فحص التركيز أو الشكل أو المنتج المصري نفسه. هذا لا يعني أن المنتجات قابلة للاستبدال.')) + '</p>';
     return h;
   }
+  var priceDate = '';
+  try { DawayaNet.request('assets/ai/dataset-meta.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (m && /^\d{4}-\d{2}(-\d{2})?$/.test(String(m.date || ''))) priceDate = m.date; }).catch(function () {}); } catch (e) {}
   function comparisonHtml(drug) {
     var c = SS.compare(drug, index());
     var h = '<section class="detail-block feat-compare" id="featCompare"><h3>' + esc(L('Price comparison of same-spec products', 'مقارنة أسعار المستحضرات المطابقة')) + '</h3>';
     var note = L('Same ingredient, strength and form. Price comparison only. Ask a pharmacist or doctor before any change.',
-      'نفس المادة والتركيز والشكل الدوائي. مقارنة أسعار فقط. استشر الصيدلي أو الطبيب قبل أي تغيير.');
+      'نفس المادة والتركيز والشكل الدوائي. مقارنة أسعار فقط. استشر الصيدلي أو الطبيب قبل أي تغيير.') + ' ' +
+      (priceDate ? L('Prices as of ' + priceDate + '.', 'الأسعار بتاريخ ' + priceDate + '.') : L('Price date unknown.', 'تاريخ الأسعار غير معروف.')) + ' ' +
+      L('Prices change. Confirm the price at the pharmacy.', 'الأسعار تتغير. تأكد من السعر في الصيدلية.');
     if (c.status === 'unparsed') {
       var why = {
         strength: L('the strength is not stated in the product name', 'التركيز غير مذكور في اسم المنتج'),
@@ -130,11 +134,9 @@
       var spec = c.spec;
       h += '<p class="feat-spec">' + esc([spec.ingredientKey.replace(/\+/g, ' + '), spec.strengths.join(' · '), formName(spec.form), relName(spec.release)].join(' | ')) + '</p>';
       if (c.self.value !== null) h += '<p class="feat-self">' + esc(L('This product: ', 'هذا المنتج: ') + egp(c.self.value)) + '</p>';
-      var rows = c.rows, limit = 12, cheapestMarked = false;
+      var rows = c.rows, limit = 12;
       h += '<ul class="feat-rows">' + rows.map(function (r, i) {
         var d = r.drug, badge = '', saving = '', price = r.spec.price;
-        var cheaper = r.basis === 'pack' ? (r.saving > 0) : (r.basis === 'unit' ? (r.savingPerUnit > 0) : false);
-        if (!cheapestMarked && cheaper && !r.spec.notMarketed) { badge = '<span class="feat-badge">' + esc(L('Cheapest', 'الأرخص')) + '</span>'; cheapestMarked = true; }
         if (r.basis === 'pack' && r.saving > 0.004) saving = '<span class="feat-save">' + esc(L('Save ', 'وفّر ') + egp(r.saving)) + '</span>';
         else if (r.basis === 'pack') saving = '<span class="feat-unit">' + esc(L('Same pack. Price difference ', 'نفس العبوة. فرق السعر ') + (r.saving < -0.004 ? '+' + nf(-r.saving, 2) : '0') + ' ' + L('EGP', 'ج.م')) + '</span>';
         else if (r.basis === 'unit') saving = '<span class="feat-unit">' + esc(L('Unit price ', 'سعر الوحدة ') + egp(r.comparable) + (r.savingPerUnit > 0.004 ? L(' (saves ', ' (يوفر ') + egp(r.savingPerUnit) + ')' : '')) + '</span>';
@@ -174,7 +176,7 @@
     }
     var sh = e.target.closest && e.target.closest('[data-share-subs]');
     if (sh && currentDrug) {
-      var txt = SS.shareText(currentDrug, SS.compare(currentDrug, index()), isAr() ? 'ar' : 'en', 10);
+      var txt = SS.shareText(currentDrug, SS.compare(currentDrug, index()), isAr() ? 'ar' : 'en', 10, priceDate);
       var state = sh.parentNode.querySelector('.feat-share-state');
       var done = function (m) { if (state) state.textContent = m; };
       if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); }

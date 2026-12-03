@@ -200,7 +200,7 @@
   /* Plain-text list for a pharmacy handover when a product is out of stock. Built only from a
      comparison result. "no match" and "cannot compare" are stated as such: an empty or failed
      comparison never reads as "no alternative needed" or "interchangeable". */
-  function shareText(drug, c, lang, limit) {
+  function shareText(drug, c, lang, limit, priceDate) {
     var ar = lang === 'ar', max = limit || 10;
     function T(en, a) { return ar ? a : en; }
     var name = (drug && (drug.commercial_name_en || drug.commercial_name_ar)) || '';
@@ -221,6 +221,7 @@
       });
     }
     lines.push(T('Price comparison only, not a treatment recommendation. A pharmacist or doctor confirms any change.', 'مقارنة أسعار فقط، وليست توصية علاجية. الصيدلي أو الطبيب يؤكد أي تغيير.'));
+    lines.push((priceDate ? T('Prices as of ' + priceDate + '. ', 'الأسعار بتاريخ ' + priceDate + '. ') : '') + T('Prices change. Confirm the price at the pharmacy.', 'الأسعار تتغير. تأكد من السعر في الصيدلية.'));
     return lines.join('\n');
   }
 
