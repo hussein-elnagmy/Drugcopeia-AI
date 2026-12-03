@@ -181,13 +181,58 @@
       overlay.addEventListener('click', function (ev) { if (ev.target === overlay || ev.target.closest('.feat-close')) closeIngredientCard(); });
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !overlay.hidden) closeIngredientCard(); });
     }
-    loadPreg().then(function () {
+    Promise.all([loadPreg(), loadMono()]).then(function () {
       $('#featDlgBody').innerHTML = ingredientCardHtml(ing);
       overlay.hidden = false; overlay.dataset.ing = ing;
       var close = $('.feat-close', overlay); if (close) close.focus();
     });
   }
   function closeIngredientCard() { var o = $('#featOverlay'); if (o) o.hidden = true; }
+
+  /* ---------- quick-reference sections from the bundled FDA label data (assets/monographs.json) ---------- */
+  var mono = null, monoPromise = null;
+  function loadMono() {
+    if (monoPromise) return monoPromise;
+    monoPromise = DawayaNet.request('assets/monographs.json').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) { mono = j && j.items && j.index ? j : null; }).catch(function () { mono = null; });
+    return monoPromise;
+  }
+  function monoKey(s) { return String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9+\s.-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function monoFind(ing) {
+    if (!mono) return null;
+    var k = monoKey(ing), i = mono.index[k];
+    if (i === undefined) { var w = k.split(' '); while (w.length > 1 && SALT.indexOf(w[w.length - 1].toUpperCase()) >= 0) { w.pop(); i = mono.index[w.join(' ')]; if (i !== undefined) break; } }
+    return i === undefined ? null : mono.items[i];
+  }
+  var QUICK = [
+    ['boxed_warning', 'Boxed warning', 'تحذير مؤطر'],
+    ['indications', 'Indications', 'دواعي الاستعمال'],
+    ['dosage', 'Dosage (US label)', 'الجرعة (نشرة أمريكية)'],
+    ['contraindications', 'Contraindications', 'موانع الاستعمال'],
+    ['warnings', 'Warnings and precautions', 'التحذيرات والاحتياطات'],
+    ['interactions', 'Interactions', 'التفاعلات'],
+    ['adverse_reactions', 'Adverse reactions', 'الآثار الضارة']
+  ];
+  function snippet(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return { head: t, rest: '' }; var cut = t.lastIndexOf(' ', n); if (cut < n * 0.6) cut = n; return { head: t.slice(0, cut) + ' …', rest: t }; }
+  /* Missing text is stated as missing. It never reads as "none" or "safe". */
+  function quickRefHtml(item) {
+    var sec = item.sections || {}, src = item.source || {};
+    var h = '<div class="feat-quick" id="featQuick">';
+    QUICK.forEach(function (q) {
+      var title = L(q[1], q[2]);
+      if (!sec[q[0]]) {
+        if (q[0] === 'boxed_warning') return;
+        h += '<div class="feat-qsec feat-qmissing"><h4>' + esc(title) + '</h4><p class="feat-nodata">' + esc(L('Not in the FDA label data we hold. This is not the same as none. Read the current label.', 'غير موجود في بيانات نشرة FDA المتاحة لدينا. هذا لا يعني عدم وجوده. اقرأ النشرة الحالية.')) + '</p></div>';
+        return;
+      }
+      var sn = snippet(sec[q[0]], 320);
+      h += '<div class="feat-qsec' + (q[0] === 'boxed_warning' ? ' feat-qboxed' : '') + '"><h4>' + esc(title) + '</h4>' +
+        (sn.rest ? '<details><summary>' + esc(sn.head) + '<span class="feat-qmore"> ' + esc(L('Show full text', 'عرض النص كاملا')) + '</span></summary><p>' + esc(sn.rest) + '</p></details>' : '<p>' + esc(sn.head) + '</p>') + '</div>';
+    });
+    h += '<p class="feat-muted">' + esc(L('English text from the U.S. FDA label, trimmed. Not clinically reviewed. Egyptian products can differ: follow the local leaflet.', 'نص إنجليزي من نشرة FDA الأمريكية، مختصر. لم تتم مراجعته إكلينيكيا. قد تختلف المنتجات المصرية: اتبع النشرة المحلية.')) + '</p>';
+    if (src.dailymed) h += '<p class="feat-links">' + link(src.dailymed, L('Full label on DailyMed', 'النشرة كاملة على DailyMed') + (src.label_date ? ' (' + src.label_date + ')' : '')) + '</p>';
+    return h + '</div>';
+  }
 
   function ingredientCardHtml(ing) {
     var key = MAP.normalizeIngredient(ing);
@@ -201,6 +246,8 @@
       (pe && pe.cat ? '<span class="feat-chip feat-chip-cat">' + esc(L('Old FDA category ', 'تصنيف FDA القديم ') + pe.cat) + '</span>' : '') + '</div>';
     h += '<p class="feat-muted">' + esc(L('Class labels come from the bundled Egyptian drug dataset.', 'تصنيفات الدواء من قاعدة بيانات الأدوية المصرية المضمنة.')) + '</p>';
     h += '<h3>' + esc(L('Indications and usual adult dose', 'دواعي الاستعمال وجرعة البالغين المعتادة')) + '</h3>';
+    var mItem = monoFind(ing);
+    if (mItem) h += quickRefHtml(mItem); else
     h += '<p class="feat-nodata">' + esc(L('No sourced text for this ingredient yet. The card never shows unsourced dosing. Read the current label:', 'لا يوجد نص موثق لهذه المادة بعد. البطاقة لا تعرض جرعات بدون مصدر. اقرأ النشرة الحالية:')) + '</p>';
     h += '<p class="feat-links">' + link('https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=' + encodeURIComponent(ing), 'DailyMed') + ' ' + link('https://medlineplus.gov/search/?query=' + encodeURIComponent(ing), 'MedlinePlus') + '</p>';
     h += '<h3>' + esc(L('Interactions', 'التفاعلات')) + '</h3><button type="button" class="feat-link-btn" data-go="interactions">' + esc(L('Open the interaction checker', 'افتح فاحص التفاعلات')) + '</button>';

@@ -2208,7 +2208,7 @@ html[dir="rtl"] .app-back-icon{transform:scaleX(-1)}
 .feat-nodata{font-size:.9rem;padding:10px 12px;border-radius:12px;background:var(--blue-light);margin:6px 0}
 .feat-showall,.feat-link-btn,.feat-secondary{margin-top:10px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
 .feat-primary{padding:11px 20px;border:0;border-radius:14px;background:linear-gradient(135deg,#1b5fc2,#124a9c);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.feat-overlay{position:fixed;inset:0;z-index:80;background:rgba(10,20,30,.55);display:grid;place-items:center;padding:16px}
+.feat-overlay{position:fixed;inset:0;z-index:110;background:rgba(10,20,30,.55);display:grid;place-items:center;padding:16px}
 .feat-overlay[hidden]{display:none}
 .feat-dialog{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--white);color:var(--ink);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
 .feat-dialog h2{margin:2px 0 8px}.feat-dialog h3{margin:18px 0 6px}
@@ -2419,3 +2419,11 @@ html[data-theme] body .app-drawer .drawer-kicker{margin-top:10px;font-size:.75re
 .feat-share{margin-top:10px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:inherit;cursor:pointer}
 .feat-share:focus-visible{outline:2px solid #1b5fc2;outline-offset:2px}
 .feat-share-state{margin-inline-start:10px;font-size:13px;color:var(--muted,#555)}
+
+.feat-qsec{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.feat-qsec h4{margin:0 0 4px;font-size:14px}
+.feat-qsec p,.feat-qsec summary{margin:0;font-size:14px;line-height:1.5}
+.feat-qboxed{border:2px solid #b23b38}
+.feat-qmore{color:#1b5fc2;text-decoration:underline;cursor:pointer}
+.feat-qmissing{border-style:dashed}
+.feat-quick summary:focus-visible{outline:2px solid #1b5fc2;outline-offset:2px}
