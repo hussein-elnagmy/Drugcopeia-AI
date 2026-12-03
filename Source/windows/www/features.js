@@ -88,8 +88,25 @@
         return '<button type="button" class="feat-card-btn" data-ing="' + esc(ing) + '"><span class="feat-card-btn-label">' + esc(L('Active ingredient card', 'بطاقة المادة الفعالة')) + '</span><span class="feat-card-btn-name">' + esc(ing) + '</span></button>';
       }).join('') + '</div>';
     }
+    html += '<section class="detail-block feat-usmap" id="featUsMap"></section>';
     html += comparisonHtml(drug);
     slot.innerHTML = html;
+    loadMono().then(function () { if (currentDrug !== drug) return; var el = document.getElementById('featUsMap'); if (el) el.innerHTML = usMapHtml(drug); });
+  }
+  /* Egypt to US map: brand -> ingredient -> U.S. FDA label. Matched by ingredient name only.
+     A missing match is stated as missing. It never means "no equivalent" or "interchangeable". */
+  function usMapHtml(drug) {
+    var ings = ingredientsOf(drug);
+    var h = '<h3>' + esc(L('U.S. label for this ingredient', 'النشرة الأمريكية للمادة الفعالة')) + '</h3>';
+    if (!ings.length) return h + '<p class="feat-nodata">' + esc(L('The active ingredient is not listed, so no U.S. label can be linked.', 'المادة الفعالة غير مدرجة، لذلك لا يمكن ربط نشرة أمريكية.')) + '</p>';
+    if (!mono) return h + '<p class="feat-nodata">' + esc(L('U.S. label data could not be loaded.', 'تعذر تحميل بيانات النشرات الأمريكية.')) + '</p>';
+    h += '<ul class="feat-rows">' + ings.slice(0, 4).map(function (ing) {
+      var it = monoFind(ing), dm = it && it.source && it.source.dailymed;
+      if (!it) return '<li class="feat-row feat-usmap-miss"><span class="feat-row-name">' + esc(ing) + '</span><span class="feat-nodata">' + esc(L('No U.S. label in our data. This is not the same as no U.S. equivalent.', 'لا توجد نشرة أمريكية في بياناتنا. هذا لا يعني عدم وجود مقابل أمريكي.')) + '</span></li>';
+      return '<li class="feat-row"><span class="feat-row-name">' + esc(ing) + '</span><span class="feat-row-meta">' + esc(L('U.S. FDA label found', 'توجد نشرة FDA أمريكية')) + (dm ? ' · ' + link(dm, 'DailyMed') : '') + '</span></li>';
+    }).join('') + '</ul>';
+    h += '<p class="feat-muted">' + esc(L('Matched by ingredient name only. Strength, form and the Egyptian product itself are not checked. This is not a statement that products are interchangeable.', 'الربط بالاسم العلمي فقط. لا يتم فحص التركيز أو الشكل أو المنتج المصري نفسه. هذا لا يعني أن المنتجات قابلة للاستبدال.')) + '</p>';
+    return h;
   }
   function comparisonHtml(drug) {
     var c = SS.compare(drug, index());

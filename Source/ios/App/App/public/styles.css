@@ -2427,3 +2427,4 @@ html[data-theme] body .app-drawer .drawer-kicker{margin-top:10px;font-size:.75re
 .feat-qmore{color:#1b5fc2;text-decoration:underline;cursor:pointer}
 .feat-qmissing{border-style:dashed}
 .feat-quick summary:focus-visible{outline:2px solid #1b5fc2;outline-offset:2px}
+.feat-usmap-miss{display:block}.feat-usmap-miss .feat-nodata{display:block;margin-top:4px}
