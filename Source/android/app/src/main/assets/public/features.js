@@ -198,7 +198,7 @@
       overlay.addEventListener('click', function (ev) { if (ev.target === overlay || ev.target.closest('.feat-close')) closeIngredientCard(); });
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !overlay.hidden) closeIngredientCard(); });
     }
-    Promise.all([loadPreg(), loadMono()]).then(function () {
+    Promise.all([loadPreg(), loadMono(), loadRh()]).then(function () {
       $('#featDlgBody').innerHTML = ingredientCardHtml(ing);
       overlay.hidden = false; overlay.dataset.ing = ing;
       var close = $('.feat-close', overlay); if (close) close.focus();
@@ -251,6 +251,27 @@
     return h + '</div>';
   }
 
+  /* Kidney and liver dosing: only reviewed rules (reviewed:true, with source and reviewer) are shown.
+     No rule means "unavailable". It never reads as "no adjustment needed". */
+  var rh = null, rhPromise = null;
+  function loadRh() {
+    if (rhPromise) return rhPromise;
+    rhPromise = DawayaNet.request('assets/renal-hepatic-reviewed.json').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) { rh = j && Array.isArray(j.rules) ? j.rules : []; }).catch(function () { rh = []; });
+    return rhPromise;
+  }
+  function rhRulesFor(ing) {
+    var k = MAP.normalizeIngredient(ing);
+    return (rh || []).filter(function (r) { return r && r.reviewed === true && r.source && r.reviewer && MAP.normalizeIngredient(r.ingredient || '') === k; });
+  }
+  function renalHepaticHtml(ing) {
+    var h = '<h3>' + esc(L('Kidney and liver dosing', 'الجرعة في الكلى والكبد')) + '</h3>';
+    var rules = rhRulesFor(ing);
+    if (!rules.length) return h + '<p class="feat-nodata">' + esc(L('Unavailable: no reviewed rule for this ingredient. This is not the same as no adjustment needed. Ask a pharmacist or read the current label.', 'غير متاح: لا توجد قاعدة مراجعة لهذه المادة. هذا لا يعني أنه لا حاجة لتعديل الجرعة. اسأل الصيدلي أو اقرأ النشرة الحالية.')) + '</p>';
+    return h + rules.map(function (r) {
+      return '<div class="feat-qsec"><h4>' + esc(r.organ === 'hepatic' ? L('Liver', 'الكبد') : L('Kidney', 'الكلى')) + '</h4><p>' + esc(isAr() && r.text_ar ? r.text_ar : r.text_en || '') + '</p><p class="feat-muted">' + esc(L('Reviewed by ', 'مراجعة: ') + r.reviewer + ' · ' + r.source) + '</p></div>';
+    }).join('');
+  }
   function ingredientCardHtml(ing) {
     var key = MAP.normalizeIngredient(ing);
     var d = drugs().filter(function (x) { return !x._custom && ingredientsOf(x).some(function (i) { return MAP.normalizeIngredient(i) === key; }); });
@@ -267,6 +288,7 @@
     if (mItem) h += quickRefHtml(mItem); else
     h += '<p class="feat-nodata">' + esc(L('No sourced text for this ingredient yet. The card never shows unsourced dosing. Read the current label:', 'لا يوجد نص موثق لهذه المادة بعد. البطاقة لا تعرض جرعات بدون مصدر. اقرأ النشرة الحالية:')) + '</p>';
     h += '<p class="feat-links">' + link('https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=' + encodeURIComponent(ing), 'DailyMed') + ' ' + link('https://medlineplus.gov/search/?query=' + encodeURIComponent(ing), 'MedlinePlus') + '</p>';
+    h += renalHepaticHtml(ing);
     h += '<h3>' + esc(L('Interactions', 'التفاعلات')) + '</h3><button type="button" class="feat-link-btn" data-go="interactions">' + esc(L('Open the interaction checker', 'افتح فاحص التفاعلات')) + '</button>';
     if (pe) {
       h += '<h3>' + esc(L('Pregnancy and breastfeeding', 'الحمل والرضاعة')) + '</h3>' +
