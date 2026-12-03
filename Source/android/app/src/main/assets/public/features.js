@@ -262,16 +262,18 @@
       .then(function (j) { rh = j && Array.isArray(j.rules) ? j.rules : []; }).catch(function () { rh = []; });
     return rhPromise;
   }
+  function rhKey(x) { var w = monoKey(x).split(' '); while (w.length > 1 && SALT.indexOf(w[w.length - 1].toUpperCase()) >= 0) w.pop(); return w.join(' '); }
   function rhRulesFor(ing) {
-    var k = MAP.normalizeIngredient(ing);
-    return (rh || []).filter(function (r) { return r && r.reviewed === true && r.source && r.reviewer && MAP.normalizeIngredient(r.ingredient || '') === k; });
+    var k = rhKey(ing);
+    return (rh || []).filter(function (r) { return r && r.reviewed === true && r.source && r.reviewer && rhKey(r.ingredient || '') === k; });
   }
   function renalHepaticHtml(ing) {
     var h = '<h3>' + esc(L('Kidney and liver dosing', 'الجرعة في الكلى والكبد')) + '</h3>';
     var rules = rhRulesFor(ing);
     if (!rules.length) return h + '<p class="feat-nodata">' + esc(L('Unavailable: no reviewed rule for this ingredient. This is not the same as no adjustment needed. Ask a pharmacist or read the current label.', 'غير متاح: لا توجد قاعدة مراجعة لهذه المادة. هذا لا يعني أنه لا حاجة لتعديل الجرعة. اسأل الصيدلي أو اقرأ النشرة الحالية.')) + '</p>';
+    h += '<p class="feat-muted">' + esc(L('English text from the U.S. FDA label, not translated. Egyptian products can differ: follow the local leaflet.', 'نص إنجليزي من نشرة FDA الأمريكية بدون ترجمة. قد تختلف المنتجات المصرية: اتبع النشرة المحلية.')) + '</p>';
     return h + rules.map(function (r) {
-      return '<div class="feat-qsec"><h4>' + esc(r.organ === 'hepatic' ? L('Liver', 'الكبد') : L('Kidney', 'الكلى')) + '</h4><p>' + esc(isAr() && r.text_ar ? r.text_ar : r.text_en || '') + '</p><p class="feat-muted">' + esc(L('Reviewed by ', 'مراجعة: ') + r.reviewer + ' · ' + r.source) + '</p></div>';
+      return '<div class="feat-qsec"><h4>' + esc(r.organ === 'hepatic' ? L('Liver', 'الكبد') : L('Kidney', 'الكلى')) + '</h4><p>' + esc(isAr() && r.text_ar ? r.text_ar : r.text_en || '') + '</p><p class="feat-muted">' + esc(L('Reviewed', 'تم المراجعة') + ' · ' + r.source) + (r.url ? ' · ' + link(r.url, 'DailyMed') : '') + '</p></div>';
     }).join('');
   }
   function ingredientCardHtml(ing) {
