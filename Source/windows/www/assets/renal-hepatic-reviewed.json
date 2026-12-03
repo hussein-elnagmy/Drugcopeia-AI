@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Kidney and liver rules. Text is copied word for word from the U.S. FDA label and was approved by the pharmacist reviewer on 2026-12-03. A rule is shown only if reviewed is true and it names a source and a reviewer line.",
-  "rules_count": 32
+  "rules_count": 62
  },
  "rules": [
   {
@@ -355,6 +355,336 @@
    "source": "U.S. FDA label via DailyMed, label date 2026-03-05, section 8",
    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
    "reviewer_ar": "تم المراجعة"
+  },
+  {
+   "ingredient": "VARDENAFIL",
+   "organ": "renal",
+   "text_en": "8.7 Renal Impairment Do not use vardenafil orally disintegrating tablet in patients on renal dialysis. In volunteers with mild renal impairment (CLcr = 50 to 80 mL/min), the pharmacokinetics of vardenafil 20 mg film-coated tablets were similar to those observed in a control group with normal renal function. In the moderate (CLcr = 30 to 50 mL/min) or severe (CLcr <30 mL/min) renal impairment groups, the AUC of vardenafil was 20 to 30% higher compared to that observed in a control group with normal renal function (CLcr >80 mL/min). Vardenafil orally disintegrating tablet can be used in patients with mild, moderate or severe renal impairment. Do not use vardenafil orally disintegrating tablet in patients on renal dialysis as vardenafil has not been evaluated in such patients [see Dosage and Administration ( 2.3 ) and Warnings and Precautions ( 5.9 )].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-01-31, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ad213e0-d18a-4e67-a405-df95322eaa52"
+  },
+  {
+   "ingredient": "VARDENAFIL",
+   "organ": "hepatic",
+   "text_en": "8.6 Hepatic Impairment Do not use vardenafil orally disintegrating tablet in patients with moderate or severe hepatic impairment. In volunteers with mild hepatic impairment (Child-Pugh A), the C max and AUC following a 10 mg vardenafil (film-coated tablets) dose were increased by 22% and 17%, respectively, compared to healthy control subjects. Vardenafil orally disintegrating tablet can be used in patients with mild hepatic impairment. In volunteers with moderate hepatic impairment (Child-Pugh B), the C max and AUC following a 10 mg vardenafil (film-coated tablets) dose were increased by 130% and 160%, respectively, compared to healthy control subjects. Vardenafil has not been evaluated in patients with severe (Child-Pugh C) hepatic impairment. Do not use vardenafil orally disintegrating tablet in patients with moderate to severe hepatic impairment. [See Warnings and Precautions ( 5.8 ) and Dosage and Administration ( 2 ).]",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-01-31, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ad213e0-d18a-4e67-a405-df95322eaa52"
+  },
+  {
+   "ingredient": "DESLORATADINE",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment Dosage adjustment for patients with renal impairment is recommended [ see Dosage and Administration (2.5) and Clinical Pharmacology (12.3) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-07-10, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe374d0-c14b-4102-b568-eb79165fc7ef"
+  },
+  {
+   "ingredient": "DESLORATADINE",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment Dosage adjustment for patients with hepatic impairment is recommended [ see Dosage and Administration (2.5) and Clinical Pharmacology (12.3) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-07-10, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe374d0-c14b-4102-b568-eb79165fc7ef"
+  },
+  {
+   "ingredient": "METHOTREXATE",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault] [see Clinical Pharmacology (12.3) ] . Patients with renal impairment are at increased risk for methotrexate adverse reactions. Follow recommendations to promote methotrexate elimination and decrease risk of acute kidney injury and other methotrexate toxicities in patients who are receiving intermediate- or high-dose regimens [see Dosage and Administration (2.2) and Warnings and Precautions (5.6) ]. Consider reducing the dose or discontinuing Methotrexate Injection in patients with renal impairment as appropriate.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-10-27, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d63ba29-b692-41b4-87e8-351265c8273f"
+  },
+  {
+   "ingredient": "METHOTREXATE",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment The pharmacokinetics and safety of methotrexate in patients with hepatic impairment is unknown. Patients with hepatic impairment may be at increased risk for methotrexate adverse reaction based on elimination characteristics of methotrexate [see Clinical Pharmacology (12.3) ]. Consider reducing the dose or discontinuing Methotrexate Injection in patients with hepatic impairment as appropriate [see Warnings and Precautions (5.7) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-10-27, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d63ba29-b692-41b4-87e8-351265c8273f"
+  },
+  {
+   "ingredient": "MELOXICAM",
+   "organ": "renal",
+   "text_en": "8.7 Renal Impairment No dose adjustment is necessary in patients with mild to moderate renal impairment. Patients with severe renal impairment have not been studied. The use of meloxicam in subjects with severe renal impairment is not recommended. In patients on hemodialysis, meloxicam should not exceed 7.5 mg per day. Meloxicam is not dialyzable [see Dosage and Administration ( 2.1 ) and Clinical Pharmacology ( 12.3 )].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2024-08-08, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06a401f0-4380-4081-86ed-a309a25abf6b"
+  },
+  {
+   "ingredient": "MELOXICAM",
+   "organ": "hepatic",
+   "text_en": "8.6 Hepatic Impairment No dose adjustment is necessary in patients with mild to moderate hepatic impairment. Patients with severe hepatic impairment have not been adequately studied. Since meloxicam is significantly metabolized in the liver and hepatotoxicity may occur, use meloxicam with caution in patients with hepatic impairment [see Warnings and Precautions ( 5.3 ) and Clinical Pharmacology ( 12.3 )].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2024-08-08, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06a401f0-4380-4081-86ed-a309a25abf6b"
+  },
+  {
+   "ingredient": "TERBINAFINE",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment In patients with renal impairment (creatinine clearance less than or equal to 50 mL/min), the use of terbinafine tablets has not been adequately studied.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-09-30, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=085e0809-6b7f-447e-976e-8276c29daad6"
+  },
+  {
+   "ingredient": "TERBINAFINE",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment Terbinafine tablets are contraindicated for patients with chronic or active liver disease [see Contraindications (4) and ] . Cases of liver failure, some leading to liver transplant or death, have occurred with the use of terbinafine tablets in individuals with and without preexisting liver disease. The severity of hepatic events and/or their outcome may be worse in patients with active or chronic liver disease.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-09-30, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=085e0809-6b7f-447e-976e-8276c29daad6"
+  },
+  {
+   "ingredient": "LEVOCETIRIZINE",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment Levocetirizine dihydrochloride is known to be substantially excreted by the kidneys and the risk of adverse reactions to this drug may be greater in patients with impaired renal function. Because elderly patients are more likely to have decreased renal function, care should be taken in dose selection and it may be useful to monitor renal function [see Dosage and Administration (2) and Clinical Pharmacology (12.3) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-08-13, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=163dcce7-4535-a596-e063-6394a90a634f"
+  },
+  {
+   "ingredient": "LEVOCETIRIZINE",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment As levocetirizine is mainly excreted unchanged by the kidneys, it is unlikely that the clearance of levocetirizine is significantly decreased in patients with solely hepatic impairment [see Clinical Pharmacology (12.3) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-08-13, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=163dcce7-4535-a596-e063-6394a90a634f"
+  },
+  {
+   "ingredient": "ATOMOXETINE",
+   "organ": "renal",
+   "text_en": "8.7 Renal Insufficiency EM subjects with end stage renal disease had higher systemic exposure to atomoxetine than healthy subjects (about a 65% increase), but there was no difference when exposure was corrected for mg/kg dose. Atomoxetine can therefore be administered to ADHD patients with end stage renal disease or lesser degrees of renal insufficiency using the normal dosing regimen.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2023-11-01, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0782204e-56a3-4439-9fb8-194da9487049"
+  },
+  {
+   "ingredient": "ATOMOXETINE",
+   "organ": "hepatic",
+   "text_en": "8.6 Hepatic Insufficiency Atomoxetine exposure (AUC) is increased, compared with normal subjects, in EM subjects with moderate (Child-Pugh Class B) (2-fold increase) and severe (Child-Pugh Class C) (4-fold increase) hepatic insufficiency. Dosage adjustment is recommended for patients with moderate or severe hepatic insufficiency [see Dosage and Administration ( 2.3 )].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2023-11-01, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0782204e-56a3-4439-9fb8-194da9487049"
+  },
+  {
+   "ingredient": "RAMIPRIL",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment A single-dose pharmacokinetic study was conducted in hypertensive patients with varying degrees of renal impairment who received a single 10 mg dose of ramipril. Patients were stratified into four groups based on initial estimates of creatinine clearance: normal (> 80 mL/min), mild impairment (40 to 80 mL/min), moderate impairment (15 to 40 mL/min), and severe impairment (< 15 mL/min). On average, the AUC 0-24h for ramiprilat was approximately 1.7-fold higher, 3-fold higher, and 3.2-fold higher in the groups with mild, moderate, and severe renal impairment, respectively, compared to the group with normal renal function. Overall, the results suggest that the starting dose of ramipril should be adjusted downward in patients with moderate-to-severe renal impairment.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-06-05, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=055bb582-67cd-425a-8823-d543c14305ce"
+  },
+  {
+   "ingredient": "FEBUXOSTAT",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment No dose adjustment is necessary in patients with mild to moderate renal impairment (Cl cr 30 to 89 mL/min). For patients with severe renal impairment (Cl cr 15 to 29 mL/min), the recommended dosage of febuxostat is limited to 40 mg once daily [see Dosage and Administration (2.2) and Clinical Pharmacology (12.3) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2024-05-08, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04f80eb2-8171-4e18-93e4-514440e84b75"
+  },
+  {
+   "ingredient": "FEBUXOSTAT",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment No dose adjustment is necessary in patients with mild or moderate hepatic impairment (Child-Pugh Class A or B). No studies have been conducted in patients with severe hepatic impairment (Child-Pugh Class C); therefore, caution should be exercised in these patients [see Clinical Pharmacology (12.3) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2024-05-08, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04f80eb2-8171-4e18-93e4-514440e84b75"
+  },
+  {
+   "ingredient": "VENLAFAXINE",
+   "organ": "renal",
+   "text_en": "Patients with Renal Impairment Given the decrease in clearance for venlafaxine and the increase in elimination half-life for both venlafaxine and ODV that is observed in patients with renal impairment (GFR = 10 to 70 mL/min) compared with normal subjects [ see Use in Specific Populations ( 8.7 ) and Clinical Pharmacology ( 12.3 ) ], it is recommended that the total daily dose be reduced by 25% to 50%. In patients undergoing hemodialysis, it is recommended that the total daily dose be reduced by 50%. Because there was much individual variability in clearance between patients with renal impairment, individualization of dosage may be desirable in some patients. Elderly Patients No dose adjustment is recommended for elderly patients solely on the basis of age. As with any drug for the treatment of major depressive disorder or Social Anxiety Disorder, however, caution should be exercised in treating the elderly. When individualizing the dosage, extra care should be taken when increasing the dose.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-04-03, dosage and administration",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=074f4478-e81b-45a2-ae85-ffd27bed940f"
+  },
+  {
+   "ingredient": "VENLAFAXINE",
+   "organ": "hepatic",
+   "text_en": "Patients with Hepatic Impairment Given the decrease in clearance and increase in elimination half-life for both venlafaxine and ODV that is observed in patients with hepatic cirrhosis and mild and moderate hepatic impairment compared with normal subjects [ see Use in Specific Populations ( 8.6 ) and Clinical Pharmacology ( 12.3 ) ], it is recommended that the total daily dose be reduced by 50% in patients with mild to moderate hepatic impairment. Since there was much individual variability in clearance between patients with cirrhosis, it may be necessary to reduce the dose even more than 50%, and individualization of dosing may be desirable in some patients. Patients with Renal Impairment Given the decrease in clearance for venlafaxine and the increase in elimination half-life for both venlafaxine and ODV that is observed in patients with renal impairment (GFR = 10 to 70 mL/min) compared with normal subjects [ see Use in Specific Populations ( 8.7 ) and Clinical Pharmacology ( 12.3 ) ], it is recommended that the total daily dose be reduced by 25% to 50%.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-04-03, dosage and administration",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=074f4478-e81b-45a2-ae85-ffd27bed940f"
+  },
+  {
+   "ingredient": "ALPRAZOLAM",
+   "organ": "hepatic",
+   "text_en": "8.6 Hepatic Impairment Patients with alcoholic liver disease exhibit a longer elimination half-life (19.7 hours), compared to healthy subjects (11.4 hours). This may be caused by decreased clearance of alprazolam in patients with alcoholic liver disease. Dosage reduction of alprazolam extended-release tablets is recommended in patients with hepatic impairment [see Dosage and Administration (2.4) , Clinical Pharmacology (12.3) ] .",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-05-19, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0dce8232-0b0e-4f81-af95-36e6febdb550"
+  },
+  {
+   "ingredient": "DULOXETINE",
+   "organ": "hepatic",
+   "text_en": "8.9 Hepatic Impairment Patients with clinically evident hepatic impairment have decreased duloxetine metabolism and elimination. After a single 20 mg dose of duloxetine, 6 cirrhotic patients with moderate liver impairment (Child-Pugh Class B) had a mean plasma duloxetine clearance about 15% that of age- and gender-matched healthy subjects, with a 5-fold increase in mean exposure (AUC). Although C max was similar to normals in the cirrhotic patients, the half-life was about 3 times longer [see Dosage and Administration ( 2.7 ) and Warnings and Precautions ( 5.14 )] .",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2023-11-22, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07a7dd8d-cbf8-4281-8583-d2d98711ed6c"
+  },
+  {
+   "ingredient": "VALSARTAN",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment Safety and effectiveness of valsartan in patients with severe renal impairment (glomerular filtration rate less than 30 mL/min/1.73 m 2 ) have not been established. No dose adjustment is required in patients with mild (glomerular filtration rate 60 to 90 mL/min/1.73 m 2 ) or moderate (glomerular filtration rate 30 to 60 mL/min/1.73 m 2 ) renal impairment.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-06-25, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04b3301f-e054-ed5d-e063-6294a90a819c"
+  },
+  {
+   "ingredient": "VALSARTAN",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment No dose adjustment is necessary for patients with mild-to-moderate liver disease. No dosing recommendations can be provided for patients with severe liver disease.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-06-25, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04b3301f-e054-ed5d-e063-6294a90a819c"
+  },
+  {
+   "ingredient": "APIXABAN",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment Reduction of Risk of Stroke and Systemic Embolism in Patients with Nonvalvular Atrial Fibrillation The recommended dose is 2.5 mg twice daily in patients with at least two of the following characteristics [see Dosage and Administration ( 2.1 )]: • age greater than or equal to 80 years • body weight less than or equal to 60 kg • serum creatinine greater than or equal to 1.5 mg/dL Patients with End-Stage Renal Disease on Dialysis Clinical efficacy and safety studies with apixaban did not enroll patients with end-stage renal disease (ESRD) on dialysis. In patients with ESRD maintained on intermittent hemodialysis, administration of apixaban at the usually recommended dose [see Dosage and Administration ( 2.1 )] will result in concentrations of apixaban and pharmacodynamic activity similar to those observed in the ARISTOTLE study [see Clinical Pharmacology ( 12.3 )]. It is not known whether these concentrations will lead to similar stroke reduction and bleeding risk in patients with ESRD on dialysis as was seen in ARISTOTLE.",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2021-06-15, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=095a08ac-cf0e-497e-a682-ddef38d6b29c"
+  },
+  {
+   "ingredient": "APIXABAN",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment No dose adjustment is required in patients with mild hepatic impairment (Child-Pugh class A). Because patients with moderate hepatic impairment (Child-Pugh class B) may have intrinsic coagulation abnormalities and there is limited clinical experience with apixaban in these patients, dosing recommendations cannot be provided [see Clinical Pharmacology ( 12.2 )]. Apixaban is not recommended in patients with severe hepatic impairment (Child-Pugh class C) [see Clinical Pharmacology ( 12.2) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2021-06-15, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=095a08ac-cf0e-497e-a682-ddef38d6b29c"
+  },
+  {
+   "ingredient": "CEFEPIME",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment Adjust the dose of cefepime for injection in patients with creatinine clearance less than or equal to 60 mL/min to compensate for the slower rate of renal elimination [see Dosage Adjustments in Patients with Renal Impairment ( 2.3 )] .",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-06-23, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c654ef2e-1067-4026-8931-6a0dc2a17ad1"
+  },
+  {
+   "ingredient": "EMPAGLIFLOZIN",
+   "organ": "renal",
+   "text_en": "8.6 Renal Impairment The efficacy and safety of JARDIANCE for glycemic control were evaluated in a trial of adult patients with type 2 diabetes mellitus with mild and moderate renal impairment (eGFR 30 to less than 90 mL/min/1.73 m 2 ) [see Clinical Studies (14.1) ] . In this trial, 195 adult patients exposed to JARDIANCE had an eGFR between 60 and 90 mL/min/1.73 m 2 , 91 adult patients exposed to JARDIANCE had an eGFR between 45 and 60 mL/min/1.73 m 2 , and 97 patients exposed to JARDIANCE had an eGFR between 30 and 45 mL/min/1.73 m 2 . The glucose lowering benefit of JARDIANCE 25 mg decreased in adult patients with worsening renal function. The risks of renal impairment, volume depletion adverse reactions and urinary tract infection-related adverse reactions increased with worsening renal function [see Warnings and Precautions (5.2) ] . Use of JARDIANCE for glycemic control in patients without established cardiovascular disease or cardiovascular risk factors is not recommended when eGFR is less than 30 mL/min/1.73 m 2 .",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-06-17, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=334f1b3d-5670-6685-e063-6294a90a7e47"
+  },
+  {
+   "ingredient": "RIFAXIMIN",
+   "organ": "hepatic",
+   "text_en": "8.7 Hepatic Impairment Following administration of XIFAXAN 550 mg twice daily to patients with a history of hepatic encephalopathy, the systemic exposure (i.e., AUCτ) of rifaximin was about 10-, 14-, and 21-fold higher in those patients with mild (Child-Pugh Class A), moderate (Child-Pugh Class B) and severe (Child-Pugh Class C) hepatic impairment, respectively, compared to that in healthy volunteers. No dosage adjustment is recommended because rifaximin is presumably acting locally. Nonetheless, caution should be exercised when XIFAXAN is administered to patients with severe hepatic impairment [see Warnings and Precautions ( 5.4 ), Clinical Pharmacology ( 12.3 ), Clinical Studies ( 14.2 )] .",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2026-11-20, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7afafa63-3236-4212-9589-045db6b01c0b"
+  },
+  {
+   "ingredient": "TRAMADOL",
+   "organ": "renal",
+   "text_en": "8.7 Renal Impairment Impaired renal function results in a decreased rate and extent of excretion of tramadol and its active metabolite, M1. Tramadol hydrochloride extended-release tablets have not been studied in patients with severe renal impairment (CL cr < 30 mL/min). The limited availability of dose strengths and once daily dosing of tramadol hydrochloride extended-release tablets do not permit the dosing flexibility required for safe use in patients with severe renal impairment (Child-Pugh Class C). Therefore, tramadol hydrochloride extended-release tablets should not be used in patients with severe renal impairment [see Clinical Pharmacology ( 12.3 )] .",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-11-20, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=004de5a4-80f8-4040-a6ea-be5e99352a36"
+  },
+  {
+   "ingredient": "TRAMADOL",
+   "organ": "hepatic",
+   "text_en": "8.6 Hepatic Impairment Metabolism of tramadol and M1 is reduced in patients with advanced cirrhosis of the liver. Tramadol hydrochloride extended-release tablets have not been studied in patients with severe hepatic impairment. The limited availability of dose strengths and once daily dosing of tramadol hydrochloride extended-release tablets do not permit the dosing flexibility required for safe use in patients with severe hepatic impairment (Child-Pugh Class C). Therefore, tramadol hydrochloride extended-release tablets should not be used in patients with severe hepatic impairment [ see Clinical Pharmacology ( 12.3 ) ].",
+   "reviewed": true,
+   "reviewer": "Reviewed",
+   "reviewer_ar": "تم المراجعة",
+   "reviewed_on": "2026-12-03",
+   "source": "U.S. FDA label via DailyMed, label date 2025-11-20, section 8",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=004de5a4-80f8-4040-a6ea-be5e99352a36"
   }
  ]
 }
