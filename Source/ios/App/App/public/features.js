@@ -139,9 +139,9 @@
         var d = r.drug, badge = '', saving = '', price = r.spec.price;
         var cheaper = r.basis === 'pack' ? (r.saving > 0) : (r.basis === 'unit' ? (r.savingPerUnit > 0) : false);
         if (!cheapestMarked && cheaper && !r.spec.notMarketed) { badge = '<span class="feat-badge">' + esc(L('Cheapest', 'الأرخص')) + '</span>'; cheapestMarked = true; }
-        if (r.basis === 'pack' && r.saving > 0.004) saving = '<span class="feat-save">' + esc(L('Save ', 'وفّر ') + egp(r.saving)) + '</span>';
+        if (r.basis === 'pack' && r.saving > 0.004) saving = '<span class="feat-unit">' + esc(L('Same pack', 'نفس العبوة')) + '</span>';
         else if (r.basis === 'pack') saving = '<span class="feat-unit">' + esc(L('Same pack. Price difference ', 'نفس العبوة. فرق السعر ') + (r.saving < -0.004 ? '+' + nf(-r.saving, 2) : '0') + ' ' + L('EGP', 'ج.م')) + '</span>';
-        else if (r.basis === 'unit') saving = '<span class="feat-unit">' + esc(L('Unit price ', 'سعر الوحدة ') + egp(r.comparable) + (r.savingPerUnit > 0.004 ? L(' (saves ', ' (يوفر ') + egp(r.savingPerUnit) + ')' : '')) + '</span>';
+        else if (r.basis === 'unit') saving = '<span class="feat-unit">' + esc(L('Unit price ', 'سعر الوحدة ') + egp(r.comparable) + '') + '</span>';
         else saving = '<span class="feat-unit">' + esc(L('Different pack, no saving figure', 'عبوة مختلفة، لا يوجد رقم توفير')) + '</span>';
         return '<li class="feat-row' + (i >= limit ? ' feat-more' : '') + '"' + (i >= limit ? ' hidden' : '') + '><button type="button" class="feat-row-btn" data-idx="' + i + '">' +
           '<span class="feat-row-name">' + esc(brand(d)) + badge + (r.spec.notMarketed ? '<em class="feat-na">' + esc(L('listed not available', 'مدرج غير متاح')) + '</em>' : '') + '</span>' +
