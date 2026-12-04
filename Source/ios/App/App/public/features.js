@@ -134,9 +134,11 @@
       var spec = c.spec;
       h += '<p class="feat-spec">' + esc([spec.ingredientKey.replace(/\+/g, ' + '), spec.strengths.join(' · '), formName(spec.form), relName(spec.release)].join(' | ')) + '</p>';
       if (c.self.value !== null) h += '<p class="feat-self">' + esc(L('This product: ', 'هذا المنتج: ') + egp(c.self.value)) + '</p>';
-      var rows = c.rows, limit = 12;
+      var rows = c.rows, limit = 12, cheapestMarked = false;
       h += '<ul class="feat-rows">' + rows.map(function (r, i) {
         var d = r.drug, badge = '', saving = '', price = r.spec.price;
+        var cheaper = r.basis === 'pack' ? (r.saving > 0) : (r.basis === 'unit' ? (r.savingPerUnit > 0) : false);
+        if (!cheapestMarked && cheaper && !r.spec.notMarketed) { badge = '<span class="feat-badge">' + esc(L('Cheapest', 'الأرخص')) + '</span>'; cheapestMarked = true; }
         if (r.basis === 'pack' && r.saving > 0.004) saving = '<span class="feat-save">' + esc(L('Save ', 'وفّر ') + egp(r.saving)) + '</span>';
         else if (r.basis === 'pack') saving = '<span class="feat-unit">' + esc(L('Same pack. Price difference ', 'نفس العبوة. فرق السعر ') + (r.saving < -0.004 ? '+' + nf(-r.saving, 2) : '0') + ' ' + L('EGP', 'ج.م')) + '</span>';
         else if (r.basis === 'unit') saving = '<span class="feat-unit">' + esc(L('Unit price ', 'سعر الوحدة ') + egp(r.comparable) + (r.savingPerUnit > 0.004 ? L(' (saves ', ' (يوفر ') + egp(r.savingPerUnit) + ')' : '')) + '</span>';
