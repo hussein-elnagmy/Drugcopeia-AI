@@ -1,12 +1,9 @@
 # Drugcopeia AI web deploy (r198)
 name: pages
+# Push does not trigger this workflow: a code push must not deploy on its own
+# (owner instruction 2026-12-06).
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/pages.yml'
-      - 'Source/www/**'
-      - 'Source/scripts/check-shell-urls.mjs'
 permissions:
   contents: read
   pages: write

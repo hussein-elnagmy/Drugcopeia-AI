@@ -1,7 +1,7 @@
 name: build-native
+# Push to main does not trigger this workflow: a code push must not build,
+# create a release or deploy on its own (owner instruction 2026-12-06).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
